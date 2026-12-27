@@ -72,13 +72,9 @@ class PHP extends Generator {
   }
 
   getModelFilename(model) {
-    if (this.includedInSchema(model.type)) {
-      return (
-        "/Models/SchemaOrg/" + this.getPropNameFromFQP(model.type) + ".php"
-      );
-    }
-
-    return "/Models/OA/" + this.getPropNameFromFQP(model.type) + ".php";
+    const namespace = this.includedInSchema(model.type) ? "SchemaOrg" : "OA";
+    const className = this.convertToClassName(this.getPropNameFromFQP(model.type));
+    return `/Models/${namespace}/${className}.php`;
   }
 
   getEnumFilename(thisEnum, val) {
@@ -162,7 +158,7 @@ class PHP extends Generator {
       case "null":
         return "null";
       default:
-        let camelName = this.convertToCamelCase(typeName);
+        const camelName = this.convertToClassName(typeName);
         if (this.enumMap[typeName] && extension && extension.preferOA) {
           return "\\OpenActive\\Enums\\" + camelName;
         } else if (this.enumMap[compactedTypeName]) {
@@ -388,7 +384,7 @@ class PHP extends Generator {
   calculateInherits(subClassOf, derivedFrom, model) {
     // Prioritise subClassOf over derivedFrom
     if (subClassOf) {
-      let subClassOfName = this.convertToCamelCase(
+      let subClassOfName = this.convertToClassName(
         this.getPropNameFromFQP(subClassOf)
       );
 
@@ -405,7 +401,7 @@ class PHP extends Generator {
     }
 
     if (derivedFrom) {
-      let derivedFromName = this.convertToCamelCase(
+      let derivedFromName = this.convertToClassName(
         this.getPropNameFromFQP(derivedFrom)
       );
 
