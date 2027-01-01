@@ -1377,7 +1377,8 @@ class Generator {
 
     if (x === "enddate") {
       x = "startdate1";
-    } else if (y === "enddate") {
+    }
+    if (y === "enddate") {
       y = "startdate1";
     }
 
@@ -1391,10 +1392,8 @@ class Generator {
       return -1;
     } else if (isYKnown) {
       return 1;
-    } else if (xField.extensionPrefix) {
-      return 1;
-    } else if (yField.extensionPrefix) {
-      return -1;
+    } else if (Boolean(xField.extensionPrefix) !== Boolean(yField.extensionPrefix)) {
+      return xField.extensionPrefix ? 1 : -1;
     }
 
     return compare(x, y);
